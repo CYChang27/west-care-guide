@@ -73,8 +73,6 @@ const resources = [
   ...baseResources.map(r => ({...r, ...(resourceBaseUpdates[r.id] || {})})),
   ...localResources
 ];
-const datasetNote = document.querySelector('#dataset-note');
-if (datasetNote) datasetNote.textContent = `收錄 ${localResources.length} 筆名冊與服務資料，另有 ${baseResources.length} 項官方與常用入口。名冊版本：${resourceDataset.label}；網站資料更新：${resourceDataset.importLabel || resourceDataset.label}。`;
 
 // New everyday needs share their titles with the single-scenario result pages.
 const additionalScenarios = document.querySelector('#additional-scenarios');

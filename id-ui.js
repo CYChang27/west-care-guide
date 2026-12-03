@@ -115,8 +115,6 @@ window.CARE_ID_UI = {
   "無障礙計程車": "Taksi untuk pengguna kursi roda",
   "敬老卡計程車": "Taksi yang menerima kartu lansia",
   "運動場館": "Tempat olahraga",
-  "收錄630筆名冊與服務資料，另有12項官方與常用入口。名冊版本：115年11月25日；網站更新：115年12月3日。": "Tersedia 630 entri layanan dan 12 tautan resmi atau layanan utama. Sumber daftar: 25 November 2026. Pembaruan situs: 3 Desember 2026.",
-  "同一單位的不同服務合併顯示；餐飲依長輩居住地篩選，其他分類依單位所在地查詢。電話、地址尚未提供者標示為名冊資料。": "Layanan dari penyedia yang sama ditampilkan bersama. Untuk makanan, pilih wilayah tempat tinggal lansia; kategori lain memakai lokasi penyedia. Sebagian entri belum memuat telepon atau alamat lengkap.",
   "顯示更多資源": "Tampilkan lebih banyak layanan",
   "找不到符合的資源。可改用其他關鍵字，或直接洽中西區衛生所。": "Belum ada hasil yang sesuai. Coba kata kunci lain atau tanyakan kepada Pusat Kesehatan Zhong–Xi（中西區衛生所）.",
   "網站設計原則": "Cara menggunakan situs ini",

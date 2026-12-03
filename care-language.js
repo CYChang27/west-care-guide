@@ -36,10 +36,6 @@
     if (/^找到 \d+ 筆相關資源，先列出 \d+ 筆供查詢。$/.test(s)) return s.replace(/^找到 (\d+) 筆相關資源，先列出 (\d+) 筆供查詢。$/, 'Ditemukan $1 layanan. Menampilkan $2 terlebih dahulu.');
     const more = s.match(/^查看全部(\d+)筆(.+)$/);
     if (more) return `Lihat semua ${more[1]} hasil: ${t(more[2])}`;
-    if (/^收錄\s*\d+\s*筆名冊/.test(s)) {
-      const nums = s.match(/收錄\s*(\d+).*另有\s*(\d+)/);
-      return nums ? `${nums[1]} catatan layanan dan ${nums[2]} tautan resmi. Versi daftar: 25 November 2026; diperbarui: 3 Desember 2026.` : s;
-    }
     for (const [prefix, label] of [['服務時段：','Jam layanan: '],['活動時間：','Jadwal kegiatan: '],['服務地點補充：','Keterangan lokasi: '],['服務地址：','Alamat layanan: '],['資料來源：','Sumber: '],['名冊所列服務：','Layanan dalam daftar: ']]) {
       if (s.startsWith(prefix)) return label + t(s.slice(prefix.length));
     }
@@ -156,7 +152,7 @@
       document.querySelectorAll('.q-ltc small').forEach(el => {el.textContent = 'Bersama keluarga: konsultasi layanan lansia';});
       const note = document.createElement('p'); note.className = 'language-note';
       note.textContent = 'Nama dan alamat layanan tetap dalam bahasa Mandarin agar dapat ditunjukkan kepada keluarga, petugas, atau pengemudi. Halaman resmi yang dibuka mungkin berbahasa Mandarin. Untuk bantuan bahasa, hubungi 1955.';
-      const target = document.querySelector('#resources .resource-note') || document.querySelector('#result-intro') || document.querySelector('#combined-heading');
+      const target = document.querySelector('#resources .filter-row') || document.querySelector('#result-intro') || document.querySelector('#combined-heading');
       target?.after(note);
       document.title = 'Panduan Perawatan Zhong–Xi | Bahasa Indonesia';
     }
