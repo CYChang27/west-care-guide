@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261118-2" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261118-2" />
   <link rel="manifest" href="site.webmanifest?v=20261118-2" />
-  <link rel="stylesheet" href="styles.css?v=20261203-counter" />
+  <link rel="stylesheet" href="styles.css?v=20261203-resources" />
   <script src="reading.js?v=20261125-2" defer></script>
 </head>
 <body>
@@ -147,6 +147,11 @@
           <span class="scenario-text"><strong>想找活動、共餐或課程</strong><small>查看據點、時間與參加方式</small></span>
         </button>
       </div>
+      <div class="additional-scenario-heading">
+        <h3>敬老卡、外出與餐食</h3>
+        <p>依生活需要查找窗口，先問清楚預約、支付與服務方式。</p>
+      </div>
+      <div class="scenario-grid additional-scenarios" id="additional-scenarios"></div>
 
     </section>
 
@@ -187,8 +192,8 @@
         <button class="filter" data-filter="教育學習">教育學習</button>
         <button class="filter" data-filter="社區支持">社區支持</button>
       </div>
-      <p class="resource-note" id="dataset-note">收錄592筆名冊與服務資料，另有12項官方與常用入口。資料更新：115年11月25日。</p>
-      <p class="resource-note">同一院所的診療與疫苗資訊合併顯示；所在地與服務範圍請分別確認。電話、地址尚未提供者標示為名冊資料。</p>
+      <p class="resource-note" id="dataset-note">收錄630筆名冊與服務資料，另有12項官方與常用入口。名冊版本：115年11月25日；網站更新：115年12月3日。</p>
+      <p class="resource-note">同一單位的不同服務合併顯示；餐飲依長輩居住地篩選，其他分類依單位所在地查詢。電話、地址尚未提供者標示為名冊資料。</p>
       <div class="resource-grid" id="resource-grid"></div>
       <div class="resource-footer"><p id="resource-count" aria-live="polite"></p><button id="load-more" class="load-more" type="button">顯示更多資源</button></div>
       <p id="no-results" class="no-results" hidden>找不到符合的資源。可改用其他關鍵字，或直接洽中西區衛生所。</p>
@@ -206,20 +211,20 @@
 
   <footer>
     <div><strong>中西區照顧導航</strong><p>第17屆金所獎計畫互動網站試作版</p></div>
-    <div><p>資源名冊更新：115年11月25日</p><p>服務資格與名冊可能調整，申請時請以主管機關最新公告為準。</p></div>
+    <div><p>名冊版本：115年11月25日｜網站更新：115年12月3日</p><p>服務資格與名冊可能調整，申請時請以主管機關最新公告為準。</p></div>
 
     <div class="site-views" data-visit-counter>
       <p class="site-views-total"><strong>累計瀏覽次數</strong>
         <span data-counter-status role="status">載入中…</span>
         <img data-counter-image hidden height="24" alt="累計瀏覽次數，由 Hits 計數服務顯示" referrerpolicy="no-referrer" />
       </p>
-      <p class="site-views-note">自115年12月3日起統計，含重複瀏覽。<a href="https://hits.sh/cychang27.github.io/west-care-guide/" target="_blank" rel="noopener noreferrer">查看瀏覽統計</a></p>
+      <p class="site-views-note">自115年12月3日起統計，含重複瀏覽。</p>
       <noscript><p>請啟用 JavaScript 以顯示瀏覽次數。</p></noscript>
     </div>
   </footer>
-  <script src="local-resources.js?v=20261126-scenarios"></script>
-  <script src="scenario-data.js?v=20261126-scenarios"></script>
-  <script src="app.js?v=20261126-scenarios"></script>
+  <script src="local-resources.js?v=20261203-resources"></script>
+  <script src="scenario-data.js?v=20261203-resources"></script>
+  <script src="app.js?v=20261203-resources"></script>
   <script src="visit-counter.js?v=20261203" defer></script>
 </body>
 </html>

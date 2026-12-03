@@ -355,4 +355,20 @@ footer { flex-wrap: wrap; }
 footer .site-views-total { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 1rem; }
 .site-views-total img:not([hidden]) { display: inline-block; width: auto; max-width: 100%; height: 24px; }
 footer .site-views-note { margin-top: 8px; font-size: .875rem; }
-.site-views-note a { display: inline-block; margin-left: 8px; text-underline-offset: 3px; }
+.additional-scenario-heading { margin: 32px 0 16px; }
+.additional-scenario-heading h3 { margin: 0 0 5px; font-size: 1.375rem; }
+.additional-scenario-heading p { margin: 0; color: var(--muted); }
+.scenario.additional-scenario { grid-template-columns: 58px minmax(0, 1fr); }
+.scenario[data-topic="senior-medical"] { --tone: #36788f; --soft: #eaf4f7; }
+.scenario[data-topic="wheelchair-taxi"] { --tone: #7357a0; --soft: #f1edf7; }
+.scenario[data-topic="senior-taxi"] { --tone: #965f2b; --soft: #faf0e6; }
+.scenario[data-topic="exercise"] { --tone: #287e66; --soft: #e9f5ef; }
+.scenario[data-topic="dining"] { --tone: #a44651; --soft: #faedef; }
+.service-detail-list { margin: 12px 0; padding-left: 20px; }
+.service-detail-list li { margin-bottom: 14px; }
+.service-detail-list li p { margin: 3px 0; }
+.service-detail-list a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.district-filter[hidden] { display: none; }
+@media (max-width: 560px) {
+  .scenario.additional-scenario { grid-template-columns: 44px minmax(0, 1fr); }
+}
