@@ -143,7 +143,7 @@ function element(tag, label, className) {
 
 function contactLink(contact, secondary) {
   const link = element('a', contact.text, secondary ? 'bathing-help' : 'bathing-action');
-  link.href = contact.href;
+  link.href = CareLang.url(contact.href);
   return link;
 }
 
@@ -178,13 +178,15 @@ combinedForm.addEventListener('submit', event => {
     combinedError.hidden = false;
     return;
   }
-  const plans = buildCarePlan(needs, data.get('care-status'));
-  document.querySelector('#combined-summary').textContent = '你選擇：' + needs.map(key => needLabels[key]).join('、') + '。';
+  const plans = CareLang.isID ? window.buildCarePlanID(needs, data.get('care-status')) : buildCarePlan(needs, data.get('care-status'));
+  document.querySelector('#combined-summary').textContent = (CareLang.isID ? 'Pilihan Anda: ' : '你選擇：') + needs.map(key => CareLang.isID ? window.CARE_ID_SCENARIOS[key].cardLabel : needLabels[key]).join(CareLang.isID ? '; ' : '、') + '.';
   const cards = plans.map((plan, index) => {
     const card = element('article', '', 'bathing-card');
     card.append(element('p', index === 0 ? '建議先確認' : '接著確認', 'bathing-label'),
       element('h3', plan.title), element('p', plan.detail));
-    if (plan.script) {
+    if (CareLang.isID && plan.script && plan.scriptZh) {
+      card.append(CareLang.communication(plan.script, plan.scriptZh));
+    } else if (plan.script) {
       const script = element('p', '', 'bathing-script');
       script.append(element('strong', '聯絡時可以這樣說'), document.createTextNode('「' + plan.script + '」'));
       card.append(script);
@@ -200,6 +202,7 @@ combinedForm.addEventListener('submit', event => {
     return card;
   });
   combinedCards.replaceChildren(...cards);
+  CareLang.apply(combinedResults);
   combinedForm.hidden = true;
   combinedResults.hidden = false;
   document.querySelector('#combined-results-title').focus();
@@ -210,5 +213,11 @@ document.querySelector('#combined-edit').addEventListener('click', () => {
   combinedForm.hidden = false;
   combinedForm.querySelector('input[name="need"]').focus();
 });
+const savedParams = new URLSearchParams(location.search);
+const selectedNeeds = (savedParams.get('needs') || '').split(',');
+combinedForm.querySelectorAll('input[name="need"]').forEach(input => {input.checked = selectedNeeds.includes(input.value);});
+const selectedStatus = savedParams.get('status');
+combinedForm.querySelectorAll('input[name="care-status"]').forEach(input => {if (selectedStatus && input.value === selectedStatus) input.checked = true;});
 updateCareStatus();
+if (savedParams.get('show') === '1' && selectedNeeds.filter(Boolean).length >= 2) combinedForm.requestSubmit();
 

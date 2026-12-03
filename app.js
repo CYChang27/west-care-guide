@@ -1,3 +1,9 @@
+const originalScenarios = JSON.parse(JSON.stringify(scenarios));
+if (CareLang.isID) {
+  for (const [key, translated] of Object.entries(window.CARE_ID_SCENARIOS || {})) {
+    if (scenarios[key]) Object.assign(scenarios[key], translated);
+  }
+}
 const baseResources = [
   {
     id: "health-center", category: "入口", topics: ["start", "health", "care"],
@@ -80,7 +86,7 @@ if (additionalScenarios) {
     exercise: '<circle cx="14" cy="4" r="2"/><path d="m11 8 4 3h5M11 8 7 12H3m8-4-1 7 5 6m-5-6-5 5"/>',
     dining: '<path d="M4 3v6m3-6v6M2 9h7m-4 0v12M16 3v18m0-18c5 2 5 8 0 9"/>'
   };
-  additionalScenarios.innerHTML = Object.entries(scenarios).filter(([, s]) => s.cardLabel).map(([topic, s]) =>
+  additionalScenarios.innerHTML = Object.entries(scenarios).filter(([key]) => ['senior-medical','wheelchair-taxi','senior-taxi','exercise','dining'].includes(key)).map(([topic, s]) =>
     `<button class="scenario additional-scenario" data-topic="${escapeHtml(topic)}" type="button"><span class="scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[topic] || ''}</svg></span><span class="scenario-text"><strong>${escapeHtml(s.cardLabel)}</strong><small>${escapeHtml(s.cardSubtitle || '')}</small></span></button>`
   ).join('');
 }
@@ -135,14 +141,14 @@ function resourceAddress(r) {
   return `<a class="resource-address" href="${googleMapsDirectionsUrl(r)}" target="_blank" rel="noopener noreferrer" aria-label="使用 Google 地圖導航到 ${escapeHtml(r.title)}"><span class="resource-address-pin" aria-hidden="true">⌖</span><span class="resource-address-text">${escapeHtml(r.address)}</span><span class="resource-address-action">Google 導航</span></a>`;
 }
 function resourceActions(r) {
-  const phone = r.phone && r.phoneHref ? `<a class="action-link phone" href="${escapeHtml(r.phoneHref)}">${escapeHtml(r.phoneLabel || '撥打')} ${escapeHtml(r.phone)}</a>` : '';
+  const phone = r.phone && r.phoneHref ? `<a class="action-link phone" href="${escapeHtml(r.phoneHref)}">${escapeHtml(CareLang.t(r.phoneLabel || '撥打'))} ${escapeHtml(CareLang.isID ? r.phone.replace(/分機/g, 'ekst.') : r.phone)}</a>` : '';
   const link = r.link ? `<a class="action-link web" href="${escapeHtml(r.link)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.action || '查看官方資訊')}</a>` : '';
-  const other = (r.additionalPhones || []).map(p => `<a class="action-link phone" href="${escapeHtml(p.phoneHref)}">${escapeHtml(p.label)} ${escapeHtml(p.phone)}</a>`).join('');
+  const other = (r.additionalPhones || []).map(p => `<a class="action-link phone" href="${escapeHtml(p.phoneHref)}">${escapeHtml(CareLang.t(p.label))} ${escapeHtml(CareLang.isID ? p.phone.replace(/分機/g, 'ekst.') : p.phone)}</a>`).join('');
   return `<span class="action-row">${phone}${other}${link}</span>`;
 }
 function resourceDetails(r) {
-  const detail = [r.hours && `服務時段：${r.hours}`, r.locationNote && `服務地點補充：${r.locationNote}`, r.serviceArea && `服務範圍：${r.serviceArea}`, !r.serviceDetails?.length && r.supportedServices?.length && `名冊所列服務：${r.supportedServices.join('、')}`, r.contactStatus, r.vaccineNote].filter(Boolean).map(t => `<p>${escapeHtml(t)}</p>`).join('');
-  const services = r.serviceDetails?.length ? `<ul class="service-detail-list">${r.serviceDetails.map(s => `<li><strong>${escapeHtml(s.name)}</strong>${s.serviceArea ? `<p>服務範圍：${escapeHtml(s.serviceArea)}</p>` : ''}${s.address ? `<p>服務地址：${escapeHtml(s.address)}</p>` : ''}${s.phone && s.phoneHref ? `<a href="${escapeHtml(s.phoneHref)}">洽詢這項服務 ${escapeHtml(s.phone)}</a>` : ''}</li>`).join('')}</ul>` : '';
+  const detail = [r.hours && `服務時段：${r.hours}`, r.locationNote && `服務地點補充：${r.locationNote}`, r.serviceArea && `服務範圍：${r.serviceArea}`, !r.serviceDetails?.length && r.supportedServices?.length && `名冊所列服務：${r.supportedServices.map(CareLang.t).join('、')}`, r.contactStatus, r.vaccineNote].filter(Boolean).map(t => `<p>${escapeHtml(t)}</p>`).join('');
+  const services = r.serviceDetails?.length ? `<ul class="service-detail-list">${r.serviceDetails.map(s => `<li><strong>${escapeHtml(CareLang.t(s.name))}</strong>${s.serviceArea ? `<p>服務範圍：${escapeHtml(s.serviceArea)}</p>` : ''}${s.address ? `<p>服務地址：${escapeHtml(s.address)}</p>` : ''}${s.phone && s.phoneHref ? `<a href="${escapeHtml(s.phoneHref)}">${escapeHtml(CareLang.t('洽詢這項服務'))} ${escapeHtml(CareLang.isID ? s.phone.replace(/分機/g, 'ekst.') : s.phone)}</a>` : ''}</li>`).join('')}</ul>` : '';
   const source = r.source ? `<p>資料來源：${escapeHtml(r.source)}</p>` : '';
   return detail || services || source ? `<details class="resource-details"><summary>服務補充與資料來源</summary>${detail}${services}${source}</details>` : '';
 }
@@ -184,7 +190,7 @@ function resourceForPurpose(resource, topic) {
 function catalogUrl(category, district = 'all') {
   const params = new URLSearchParams({category});
   if (district !== 'all') params.set('district', district);
-  return `index.html?${params.toString()}#resources`;
+  return CareLang.url(`index.html?${params.toString()}#resources`);
 }
 
 function getScenarioResources(topic, district = 'all') {
@@ -211,7 +217,9 @@ function showScenario(topic) {
   resultSteps.innerHTML = item.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('');
   const script = document.querySelector('#result-script');
   script.hidden = !item.script;
-  script.textContent = item.script ? `聯絡時可以這樣說：「${item.script}」` : '';
+  if (CareLang.isID && item.script) {
+    script.replaceChildren(CareLang.communication(item.script, item.scriptZh || originalScenarios[topic]?.script || ''));
+  } else script.textContent = item.script ? `聯絡時可以這樣說：「${item.script}」` : '';
   const location = document.querySelector('#scenario-location');
   const locationWrap = document.querySelector('#scenario-location-wrap');
   locationWrap.hidden = !item.locationChoice;
@@ -223,11 +231,13 @@ function showScenario(topic) {
   const related = document.querySelector('#result-related');
   related.innerHTML = (item.sourceLink ? `<a class="action-link web" href="${escapeHtml(item.sourceLink.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.sourceLink.label)}</a>` : '') +
     (item.secondaryCatalog ? `<a class="action-link web" href="${catalogUrl(item.secondaryCatalog.category)}">${escapeHtml(item.secondaryCatalog.label)}</a>` : '');
+  const selectedDistrict = new URLSearchParams(window.location.search).get('district');
+  if ([...location.options].some(option => option.value === selectedDistrict)) location.value = selectedDistrict;
   function renderScenarioChoices() {
     const district = item.locationChoice ? location.value : 'all';
     const choices = getScenarioResources(topic, district);
     resultResources.innerHTML = choices.slice(0,3).map(r => resourceForPurpose(r, topic)).map(r => `
-      <article class="mini-resource"><strong>${escapeHtml(r.title)}</strong><span>${escapeHtml(r.description)}</span>${r.hours ? `<p class="scenario-hours">活動時間：${escapeHtml(r.hours)}</p>` : ''}${resourceAddress(r)}${resourceActions(r)}${resourceDetails(r)}</article>
+      <article class="mini-resource"><strong class="resource-name">${escapeHtml(r.title)}</strong><span>${escapeHtml(r.description)}</span>${r.hours ? `<p class="scenario-hours">活動時間：${escapeHtml(r.hours)}</p>` : ''}${resourceAddress(r)}${resourceActions(r)}${resourceDetails(r)}</article>
     `).join('');
     document.querySelector('#result-resource-count').textContent = choices.length ? `找到 ${choices.length} 筆相關資源，先列出 ${Math.min(3, choices.length)} 筆供查詢。` : '這個地區目前沒有列入名冊的資源，可改選其他地區。';
     const more = document.querySelector('#result-more');
@@ -236,6 +246,7 @@ function showScenario(topic) {
       more.href = catalogUrl(item.catalog, district);
       more.textContent = `查看全部${choices.length}筆${item.catalog}`;
     }
+    CareLang.apply(resultPanel);
   }
   location.onchange = renderScenarioChoices;
   renderScenarioChoices();
@@ -255,7 +266,7 @@ function renderResources() {
     const matchesFilter = activeFilter === 'all' || (r.categories || [r.category]).includes(activeFilter);
     const district = r.district || '跨區服務';
     const matchesDistrict = matchesResourceDistrict(r, activeDistrict, byServiceArea);
-    const haystack = `${r.title} ${r.description} ${r.category} ${district} ${r.address || ''} ${(r.aliases || []).join(' ')} ${(r.categories || []).join(' ')} ${(r.supportedServices || []).join(' ')} ${r.serviceArea || ''} ${r.village || ''} ${r.vaccineNote || ''}`.toLowerCase();
+    const haystack = `${r.title} ${r.description} ${r.category} ${district} ${r.address || ''} ${(r.aliases || []).join(' ')} ${(r.categories || []).join(' ')} ${(r.supportedServices || []).join(' ')} ${r.serviceArea || ''} ${r.village || ''} ${r.vaccineNote || ''} ${CareLang.searchable(r)}`.toLowerCase();
     return matchesFilter && matchesDistrict && (!q || haystack.includes(q));
   });
   filtered.sort((a, b) => Number(Boolean(a.nameOnly)) - Number(Boolean(b.nameOnly)));
@@ -264,7 +275,7 @@ function renderResources() {
   grid.innerHTML = visible.map(r => `
     <article class="resource-card ${r.id.startsWith('local-') ? '' : 'is-official'}" data-category="${r.category}">
       <div class="card-tags">${[...new Set([r.category, ...(r.categories || [])])].map(c => `<span class="tag${c === '疫苗服務' ? ' vaccine-tag' : ''}">${escapeHtml(c)}</span>`).join('')}<span class="district-tag">${escapeHtml(r.district || '跨區服務')}</span></div>
-      <h3>${escapeHtml(r.title)}</h3>
+      <h3 class="resource-name">${escapeHtml(r.title)}</h3>
       <p>${escapeHtml(r.description)}</p>
       ${resourceAddress(r)}
       <div class="resource-meta">${resourceActions(r)}</div>
@@ -274,10 +285,11 @@ function renderResources() {
   noResults.hidden = filtered.length !== 0;
   resourceCount.textContent = filtered.length ? `共 ${filtered.length} 筆，現在顯示 ${visible.length} 筆` : '';
   loadMore.hidden = visible.length >= filtered.length;
+  CareLang.apply(document.querySelector('#resources'));
 }
 
 document.querySelectorAll('button.scenario').forEach(button => button.addEventListener('click', () => {
-  window.location.href = `result.html?topic=${encodeURIComponent(button.dataset.topic)}`;
+  window.location.href = CareLang.url(`result.html?topic=${encodeURIComponent(button.dataset.topic)}`);
 }));
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
   document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
@@ -303,6 +315,7 @@ if (search && loadMore && grid) {
     renderResources();
   });
   const params = new URLSearchParams(window.location.search);
+  search.value = params.get('q') || '';
   for (const [key, selector, field] of [['category','.filter','filter'],['district','.district-filter','district']]) {
     const value = params.get(key);
     const buttons = [...document.querySelectorAll(selector)];
@@ -348,3 +361,6 @@ if (resultPanel && requestedTopic === 'bathing') {
   document.title = `${scenarios[topic].title}｜中西區照顧導航`;
 }
 
+
+CareLang.prepareBilingual();
+CareLang.apply();

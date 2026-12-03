@@ -17,14 +17,14 @@
   // Only this published website contributes to the shared total. Local copies,
   // previews and the separate Dongshi site must never inflate this counter.
   if (location.hostname !== 'cychang27.github.io' || !publicPages.has(location.pathname)) {
-    status.textContent = '正式網站啟用統計';
+    status.textContent = window.CareLang ? CareLang.t('正式網站啟用統計') : '正式網站啟用統計';
     return;
   }
 
   const unavailable = () => {
     image.hidden = true;
     status.hidden = false;
-    status.textContent = '統計暫時無法顯示';
+    status.textContent = window.CareLang ? CareLang.t('統計暫時無法顯示') : '統計暫時無法顯示';
   };
   const timeout = setTimeout(unavailable, 12000);
   image.addEventListener('load', () => {

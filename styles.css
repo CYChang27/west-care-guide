@@ -372,3 +372,54 @@ footer .site-views-note { margin-top: 8px; font-size: .875rem; }
 @media (max-width: 560px) {
   .scenario.additional-scenario { grid-template-columns: 44px minmax(0, 1fr); }
 }
+
+/* Indonesian edition: readable navigation and bilingual communication. */
+.reading-tools {display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;}
+.language-switch {display:flex; gap:6px; flex-wrap:wrap; align-items:center;}
+.language-switch a {padding:9px 14px; min-height:44px; border:1px solid #a9c8bf; border-radius:10px; font-size:1rem; line-height:1.4; color:var(--green-dark); background:#fff; text-decoration:none;}
+.language-switch a[aria-current] {color:#fff; background:var(--green); border-color:var(--green);}
+.language-switch a:focus-visible {outline:3px solid var(--amber);outline-offset:3px;}
+.language-note {padding:14px 18px; color:#385852; background:#e8f2ee; border-left:4px solid var(--green); border-radius:8px; font-size:1rem; line-height:1.6;}
+.communication-card {padding:20px; border:1px solid #c7dbd3; border-radius:12px; background:#fff;}
+.communication-card strong {display:block;color:var(--green-dark);font-size:1rem;}
+.communication-card p {margin:12px 0 0;}
+.communication-chinese {padding-top:14px;border-top:1px solid #d8e5df;font-size:1.0625rem;}
+html[lang="id"] h1,html[lang="id"] h2,html[lang="id"] .quick-title strong {font-family:Arial,"Noto Sans TC",sans-serif;letter-spacing:-.025em;}
+html[lang="id"] h1 {font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.18;}
+html[lang="id"] body {overflow-wrap:break-word;}
+html[lang="id"] .brand strong {font-size:1rem;letter-spacing:0;max-width:280px;}
+html[lang="id"] .brand small,html[lang="id"] .quick-link small,html[lang="id"] .info-link small {font-size:.9375rem;line-height:1.45;}
+html[lang="id"] .quick-link {grid-template-columns:40px minmax(0,1fr) auto;gap:10px;}
+html[lang="id"] .quick-icon {width:40px;height:40px;}
+html[lang="id"] .scenario strong {font-size:1.15rem;line-height:1.4;}
+html[lang="id"] .scenario small {font-size:1rem;line-height:1.45;}
+html[lang="id"] .filter {white-space:normal;text-align:left;}
+html[lang="id"] .info-links {grid-template-columns:repeat(2,minmax(0,1fr));}
+html[lang="id"] .info-link {grid-template-columns:40px minmax(0,1fr);}
+html[lang="id"] .info-link>b {display:none;}
+html[lang="id"] .resource-card .card-tags {gap:5px;}
+html[lang="id"] .tag,html[lang="id"] .district-tag {font-size:.875rem;white-space:normal;}
+.learning-section {max-width:1220px;margin:0 auto;padding:0 24px 90px;}
+.learning-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.learning-card {display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;background:#fff;border:1px solid #d8e1dc;border-top:4px solid var(--purple);border-radius:18px;}
+.learning-card h3 {margin:0;font-size:1.3rem;}
+.learning-card p {margin:0;line-height:1.65;}
+.learning-card .learning-source {font-size:.875rem;color:var(--muted);}
+.learning-card a {display:inline-flex;align-items:center;min-height:46px;margin-top:auto;padding:10px 14px;border-radius:9px;background:#eee9f7;color:#4f3f75;text-decoration:none;font-weight:700;}
+.learning-urgent {margin:0 0 22px;padding:15px 18px;color:#80372f;background:#fff2ed;border-left:4px solid #b8463a;border-radius:8px;}
+.learning-nav {display:inline-block;margin-top:12px;padding:12px 18px;min-height:46px;border:1px solid var(--purple);border-radius:10px;color:#59457e;font-weight:700;text-decoration:none;background:#fff;}
+@media(max-width:760px){
+  .language-switch {gap:5px;}
+  .language-switch a {padding:9px 11px;}
+  .reading-tools {gap:12px;padding:12px 18px;}
+  html[lang="id"] .brand strong {max-width:220px;font-size:.95rem;}
+  html[lang="id"] .hero {grid-template-columns:1fr;}
+  html[lang="id"] .hero .quick-panel {min-width:0;}
+  html[lang="id"] .quick-link b {display:none;}
+  html[lang="id"] .quick-link {grid-template-columns:40px minmax(0,1fr);}
+  html[lang="id"] .emergency-row a {flex-direction:column;gap:0;padding:8px;}
+  html[lang="id"] .info-links,.learning-grid {grid-template-columns:1fr;}
+  html[lang="id"] .info-links {margin-left:18px;margin-right:18px;}
+  html[lang="id"] .result-page-intro h1 {font-size:2rem;}
+  .communication-card {padding:16px;}
+}
