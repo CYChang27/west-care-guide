@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-12T07:32:19+08:00",
+  "generated_at": "2026-12-12T22:48:44+08:00",
   "water": {
     "status": "ok",
-    "last_success": "2026-12-12T07:32:20+08:00",
+    "last_success": "2026-12-12T22:48:45+08:00",
     "items": []
   },
   "power": {
-    "status": "ok",
+    "status": "stale",
     "last_success": "2026-12-12T07:32:21+08:00",
     "items": [
       {
