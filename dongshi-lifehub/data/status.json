@@ -1,13 +1,13 @@
 {
-  "generated_at": "2027-01-01T14:55:46+08:00",
+  "generated_at": "2027-01-02T01:25:28+08:00",
   "water": {
     "status": "ok",
-    "last_success": "2027-01-01T14:55:47+08:00",
+    "last_success": "2027-01-02T01:25:29+08:00",
     "items": []
   },
   "power": {
     "status": "ok",
-    "last_success": "2027-01-01T14:55:48+08:00",
+    "last_success": "2027-01-02T01:25:34+08:00",
     "items": [
       {
         "id": "H36320",
